@@ -1,0 +1,34 @@
+:root {font: 100%/1.5 "Segoe UI", system-ui, sans-serif; color:#122b40; background:#f1f5f7; font-variant-numeric:tabular-nums}
+* {box-sizing:border-box}
+body, h1, h2, p, dl, dd {margin:0}
+header, .marca, dl div, .tempo {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header, main {width:min(1184px, 92%); margin:auto}
+header {padding:24px 0; border-bottom:1px solid #c9d6dc}
+.marca {font-size:1.5rem; font-weight:750}
+.marca svg, .resumo article:nth-child(2) strong {color:#006c62}
+.marca span {border-left:1px solid #b0c2cb; padding-left:12px; font-size:1rem; font-weight:500}
+#estado {background:#e0e9ed; border-radius:24px; padding:6px 16px; font-size:.9rem; font-weight:650}
+#estado.ativo {background:#cfefe6; color:#004e47}
+h1 {font-size:clamp(2rem, 4vw, 2.75rem); letter-spacing:-.04em; line-height:1.1; margin:40px 0 32px}
+section {display:grid; gap:16px; margin-bottom:16px}
+.resumo {grid-template-columns:repeat(5,1fr)}
+article {padding:24px; border-radius:16px; background:white; border:1px solid #d8e3e8; min-width:0}
+.resumo article, footer, p, .eixo, h2 span, .tempo {font-size:.9rem; color:#485f70}
+.resumo h2 {font-size:1rem; font-weight:550}
+strong {color:#122b40; display:block; font-size:clamp(1.55rem, 2.7vw, 2.25rem); line-height:1.2; letter-spacing:-.035em; margin:16px 0 4px; overflow-wrap:anywhere}
+.detalhes {grid-template-columns:1.8fr 1fr}
+h2 {font-size:1.2rem; font-weight:650}
+.grafico {display:grid; grid-template-columns:auto 1fr; gap:8px 16px}
+.grafico h2, p {grid-column:1/-1}
+.grafico svg {width:100%; height:176px}
+.eixo {display:flex; flex-direction:column; justify-content:space-between; text-align:right}
+.tempo {grid-column:2}
+p {margin-top:8px}
+dl {margin-top:16px}
+dl div {padding:12px 0; border-top:1px solid #e0e9ed}
+dd {font-weight:650}
+footer {margin:24px 0 48px}
+@media(max-width:1040px) {article {padding:16px} .resumo {grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px) {.detalhes {grid-template-columns:1fr}}
+@media(max-width:620px) {.resumo {grid-template-columns:repeat(2,1fr)} .resumo article:last-child {grid-column:1/-1} .marca span {display:none} section {gap:8px}}
+@media(max-width:360px) {.resumo {grid-template-columns:1fr} dl div,header {flex-wrap:wrap}}

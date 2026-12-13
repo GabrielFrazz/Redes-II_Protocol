@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R2 • Monitor UDP</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/painel.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="marca"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+      <path d="M2 9h31l-6-6m11 20H7l6 6" stroke="currentColor" stroke-width="4" fill="none"/>
+    </svg> R2 <span>Redes II</span></div>
+    <div role="status" id="estado">Aguardando dados</div>
+  </header>
+  <main>
+    <h1>Transferência UDP</h1>
+    <section class="resumo" aria-label="Métricas do emissor">
+      <article><h2>RTT médio</h2><strong id="rtt_ms">—</strong> ms</article>
+      <article><h2>Vazão útil</h2><strong id="throughput_mbps">—</strong> Mbit/s</article>
+      <article><h2>Perda observada</h2><strong id="perda_pct">—</strong> %</article>
+      <article><h2>Retransmissões</h2><strong id="retransmissoes">—</strong> pacotes</article>
+      <article><h2>Janela atual</h2><strong id="janela">—</strong> pacotes/fluxo</article>
+    </section>
+    <section class="detalhes" aria-label="Histórico e contadores">
+      <article class="grafico">
+        <h2>Vazão acumulada <span>· Mbit/s</span></h2>
+        <div class="eixo"><span id="maximo">—</span><span>0</span></div>
+        <svg viewBox="0 0 640 176" preserveAspectRatio="none" role="img" aria-label="Vazão média desde o início em função do tempo">
+          <defs><linearGradient id="tinta" x2="0" y2="1">
+            <stop stop-color="#138478" stop-opacity=".28"/><stop offset="1" stop-color="#138478" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path d="M0 1H640 M0 59H640 M0 117H640 M0 175H640" stroke="#c9d6dc" stroke-dasharray="4 4"/>
+          <path id="area" fill="url(#tinta)"/><path id="linha" fill="none" stroke="#006c62" stroke-width="3"/>
+        </svg>
+        <div class="tempo"><span id="inicio">—</span><span id="fim">—</span></div>
+        <p id="nota">Inicie uma transferência para ver o histórico.</p>
+      </article>
+      <article>
+        <h2>Contadores da sessão</h2>
+        <dl>
+          <div><dt>Bytes confirmados</dt><dd id="bytes">—</dd></div>
+          <div><dt>Pacotes em voo</dt><dd id="em_voo">—</dd></div>
+          <div><dt>Tentativas de envio</dt><dd id="tentativas">—</dd></div>
+          <div><dt>Descartes simulados</dt><dd id="descartes">—</dd></div>
+          <div><dt>Amostras de RTT</dt><dd id="amostras_rtt">—</dd></div>
+        </dl>
+      </article>
+    </section>
+    <footer>Atualização local a cada 200 ms. A perda é a proporção de tentativas descartadas pelo simulador.</footer>
+  </main>
+</body>
+</html>

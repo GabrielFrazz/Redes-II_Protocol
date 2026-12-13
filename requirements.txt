@@ -1,0 +1,2 @@
+pyOpenSSL==26.5.1
+cryptography==51.0.1

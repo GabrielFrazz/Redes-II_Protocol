@@ -1,0 +1,19 @@
+# Ambiente virtual e cache do Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Identidade do servidor e configurações locais
+/privado/
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# Arquivos transferidos, logs e métricas de execução
+/dados/
+*.log
+metricas.json
+*.part
+*.tmp
